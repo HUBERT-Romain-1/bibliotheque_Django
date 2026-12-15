@@ -7,18 +7,18 @@ class Author(models.Model):
     firtName = models.CharField(max_length=50)
 
     def __str__(self):
-        return f"{self.prenom} {self.nom}"
+        return f"{self.name} {self.firtName}"
 
 
 class Book(models.Model):
 
     title = models.CharField(max_length=50)
-    publish_year = models.IntegerField(min=0)
+    publish_year = models.IntegerField()
 
     author = models.ForeignKey(
         Author,
         on_delete=models.CASCADE,
-        related_name="livres"
+        related_name="books"
     )
 
     def __str__(self):
@@ -28,7 +28,7 @@ class Reader(models.Model):
 
     name = models.CharField(max_length=50)
 
-    readBook = models.ManyToManyField(
+    read_books = models.ManyToManyField(
         Book, 
         related_name="readers",
         blank=True)
